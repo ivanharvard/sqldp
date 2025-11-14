@@ -1,0 +1,16 @@
+[project]
+name = "sqldp"
+version = "0.1.0"
+description = "An extension of SQLite for differential privacy."
+readme = "README.md"
+authors = [ { name = "Ivan Gutierrez", email = "igzdev@gmail.com" } ]
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = [
+	"opendp",
+	"lark",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"

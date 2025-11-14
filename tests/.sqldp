@@ -1,0 +1,51 @@
+IMPORT DB 'sqlite:///data/aids_raw.db' AS aids_dp 
+WITH POLICY {
+    global mechanism = 'laplace'
+
+    global strategy epsilon {
+        let_user_choose = true
+        default = 1.0
+        total = 3.0
+        
+        budget_exhaustion = "forbid" -- "forbid" | "warn" | "allow"
+
+        composition = "basic" -- "basic" | "advanced"
+
+        accounting = "decay" -- "min" | "decay" 
+        decay_rate = 0.5 -- only used if accounting = "decay"
+        min = 0.01 -- used in both "min" and "decay"
+    }
+
+    global strategy delta {
+        total = 1e-5 -- used in gaussian mechanism
+    }
+
+    table "patients" {
+        allow_group_by = false
+
+        column "id" {
+            type = INTEGER
+            allow_select   = false
+            allow_filter   = true
+        }
+
+        column "age" {
+            type = INTEGER
+            clamp_min = 18
+            clamp_max = 90
+            sensitivity = clamp_max - clamp_min
+        }
+
+        column "gender" {
+            type = TEXT
+            allow_select   = false
+            allow_filter   = false
+        }
+
+        column "is_hiv_positive" {
+            type = BOOLEAN
+            sensitivity = 1.0
+        }
+    }
+
+}
